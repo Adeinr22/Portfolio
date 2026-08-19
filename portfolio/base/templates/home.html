@@ -1,0 +1,127 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andrei Jules Dela Cruz  | Portfolio</title>
+    <meta name="description" content="Personal portfolio showcasing projects, skills, and experience.">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="container nav">
+            <div class="brand">Andrei Jules Dela Cruz</div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <p class="eyebrow">a Dreamer and a Solver</p>
+                    <h1>Genius, broke, industrious, and loves clankers.</h1>
+                    <p class="lead">
+                        I’m Andrei Jules V. Dela Cruz, a passionate disciple cultivating in the CpE Sect to achieve breakthrough
+                        and enter the heavenly court. I have excellent tribulations performances and a heavenly demon at dao comprehension
+                    </p>
+                    <div class="cta-row">
+                        <a class="button primary" href="#projects">View Projects</a>
+                        <a class="button secondary" href="#contact">Let’s Connect</a>
+                    </div>
+                    <ul class="mini-stats">
+                        <li><strong>19</strong><span>Years Experience</span></li>
+                        <li><strong>5</strong><span>Projects Built</span></li>
+                        <li><strong>0</strong><span>showers</span></li>
+                    </ul>
+                </div>
+                <div class="hero-card">
+                    <div class="avatar">
+                        <img src="{% static 'images/my_picture.jpg' %}" alt="Andrei Jules Dela Cruz" />
+                    </div> 
+                    <a class="button primary" href="#about">Andrei Jules V. Dela Cruz</a>
+                    <div class="card-panel">
+                        <span class="badge">Available anytime, anywhere.</span>
+                        <h3>Qi-focused Cultivator</h3>
+                        <p>Building with Python, Sect Elders, and JARVIS.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container split-layout">
+                <div>
+                    <p class="section-tag">About Me</p>
+                    <h2>Innovative goyim comprehensing the dao of programming and mechatronics.</h2>
+                </div>
+                <div>
+                    <p>
+                        Currently traversing the second realm of the CpE Sect, I am a junior 
+                        practitioner steadily building my foundation in programming and basic electronics. 
+                        Though my journey has just begun, I spend my days wrestling with fundamentals, 
+                        soldering loose connections, and attempting to tame rebellious hardware clankers 
+                        without blowing a fuse. 
+                    </p>
+                    <p>
+                        "An idiot at motion, moves faster than a genius at rest"
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section alt-section">
+            <div class="container">
+                <p class="section-tag">Skills</p>
+                <h2>Artifacts and Heavenly Laws I Wield in Every Realm</h2>
+                <div class="skill-grid">
+                    {% for skill in skills %}
+                        <span class="skill-pill">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <div class="container">
+                <p class="section-tag">Featured Projects</p>
+                <h2>Pondering the Dao of Virtual Realms & Game Fabrication.</h2>
+                <div class="project-grid">
+                    {% for project in projects %}
+                        <article class="project-card">
+                            <div class="project-topbar"></div>
+                            <h3>{{ project.title }}</h3>
+                            <p>{{ project.description }}</p>
+                            <div class="stack-list">
+                                {% for item in project.stack %}
+                                    <span>{{ item }}</span>
+                                {% endfor %}
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact">
+            <div class="container contact-box">
+                <div>
+                    <p class="section-tag">Contact</p>
+                    <h2>Become Immortal with me.</h2>
+                </div>
+                <div class="contact-links">
+                    <a href="mailto:yourname@email.com">andreijulesvdelacruz@email.com</a>
+                    <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">https://www.linkedin.com/in/andrei-jules-dela-cruz/</a>
+                    <a href="https://github.com" target="_blank" rel="noreferrer">https://github.com/Adeinr22</a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
