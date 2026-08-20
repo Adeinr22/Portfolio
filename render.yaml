@@ -3,8 +3,8 @@ services:
     name: portfolio
     runtime: python
     plan: free
-    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --noinput"
-    startCommand: "python manage.py migrate && gunicorn portfolio.wsgi:application"
+    buildCommand: "pip install -r requirements.txt && cd portfolio && python manage.py collectstatic --noinput"
+    startCommand: "cd portfolio && python manage.py migrate && gunicorn portfolio.wsgi:application"
     envVars:
       - key: PYTHON_VERSION
         value: "3.13"
